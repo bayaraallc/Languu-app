@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Лангууны Бүртгэл</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e6f5c">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>Лангууны Бүртгэл</header>
+  <div id="net-status" class="status-bar">Интернэттэй байна</div>
+
+  <section id="tab-home" class="tab-content active">
+    <div id="pending-question" class="alert-box" style="display:none;"></div>
+
+    <div class="mic-container">
+      <button id="mic-btn" title="Дарж ярина уу">🎙️</button>
+      <div id="mic-status">Микрофон дээр дарж ярина уу</div>
+    </div>
+
+    <div class="manual-input">
+      <input type="text" id="text-command" placeholder="Эсвэл энд бичээд туршина уу...">
+      <button id="send-text-btn">Илгээх</button>
+    </div>
+
+    <div id="last-entry-card" class="card last-card">
+      <h3>Сүүлийн бичилт</h3>
+      <div class="big-text" id="last-entry-text">Одоогоор бичилт алга</div>
+      <div id="last-entry-sub" style="font-size:0.9rem;color:#4a5568;"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:8px;">Өнөөдрийн бичилтүүд</h3>
+      <div id="today-list"></div>
+    </div>
+  </section>
+
+  <section id="tab-products" class="tab-content">
+    <div id="low-stock-alert" class="alert-box" style="display:none;"></div>
+    <div class="card">
+      <h3 style="margin-bottom:8px;">Захиалах жагсаалт</h3>
+      <div id="order-list">Хоосон байна</div>
+    </div>
+    <div id="product-list"></div>
+  </section>
+
+  <section id="tab-report" class="tab-content">
+    <div class="period-tabs">
+      <button class="period-btn active" data-period="today">Өнөөдөр</button>
+      <button class="period-btn" data-period="week">7 хоног</button>
+      <button class="period-btn" data-period="month">Энэ сар</button>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="label">Борлуулалт</div><div class="val" id="rep-sales">0₮</div></div>
+      <div class="stat-box"><div class="label">Барааны өртөг</div><div class="val" id="rep-cogs">0₮</div></div>
+      <div class="stat-box"><div class="label">Зардал</div><div class="val" id="rep-expense">0₮</div></div>
+      <div class="stat-box"><div class="label">Цэвэр ашиг</div><div class="val" id="rep-profit" style="color:#137333;">0₮</div></div>
+      <div class="stat-box"><div class="label">Байх ёстой касс</div><div class="val" id="rep-expected-cash">0₮</div></div>
+      <div class="stat-box"><div class="label">Кассын зөрүү</div><div class="val" id="rep-cash-diff">0₮</div></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:8px;">Шалгах зүйлс</h3>
+      <div id="review-list">Шалгах зүйл алга</div>
+    </div>
+
+    <div class="card">
+      <h3>Нөөц хадгалах</h3>
+      <div class="backup-btns">
+        <button class="btn-secondary" id="export-btn">Нөөц татах</button>
+        <label class="btn-secondary" style="cursor:pointer;">
+          Сэргээх
+          <input type="file" id="import-file" accept=".json" style="display:none;">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="active" data-tab="tab-home"><span>🎙️</span>Бүртгэл</button>
+    <button data-tab="tab-products"><span>📦</span>Бараа</button>
+    <button data-tab="tab-report"><span>📊</span>Тайлан</button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

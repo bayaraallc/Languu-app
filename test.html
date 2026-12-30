@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Тестийн үр дүн</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    .pass { background: #e6f4ea; color: #137333; font-weight: bold; }
+    .fail { background: #fce8e6; color: #c5221f; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Монгол яриа ойлгогчийн тест (12 өгүүлбэр)</h2>
+  <table>
+    <thead><tr><th>Өгүүлбэр</th><th>Хүлээгдэж буй</th><th>Гарсан үр дүн</th><th>Төлөв</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+  <script type="module">
+    import { parseUtterance } from './parser.js';
+
+    const products = [
+      { name: 'Аяга', price: 500, stock: 60 },
+      { name: 'Оймс', price: 6000, stock: 25 },
+      { name: 'Бээлий', price: 12000, stock: 10 },
+      { name: 'Халуун сав', price: 28000, stock: 3 }
+    ];
+
+    const tests = [
+      { s: 'Аяга тав, таван зуугаар зарлаа', check: r => r.action === 'sale' && r.product === 'Аяга' && r.qty === 5 && r.price === 500 },
+      { s: 'Аяга тавь авлаа, гурван зуугаар', check: r => r.action === 'restock' && r.product === 'Аяга' && r.qty === 50 && r.price === 300 },
+      { s: 'Оймс хоёр, зургаан мянгаар, дансаар', check: r => r.action === 'sale' && r.product === 'Оймс' && r.qty === 2 && r.price === 6000 && r.payment === 'данс' },
+      { s: 'Бээлий арван хоёр мянгаар гурвыг зарлаа', check: r => r.action === 'sale' && r.product === 'Бээлий' && r.qty === 3 && r.price === 12000 },
+      { s: 'Халуун сав нэг, хорин найман мянга', check: r => r.action === 'sale' && r.product === 'Халуун сав' && r.qty === 1 && r.price === 28000 },
+      { s: 'Аяга арван тав, долоон зуун тавиар', check: r => r.action === 'sale' && r.product === 'Аяга' && r.qty === 15 && r.price === 750 },
+      { s: 'Аяга тавин тав, зургаан зуугаар', check: r => r.action === 'sale' && r.product === 'Аяга' && r.qty === 55 && r.price === 600 },
+      { s: 'Хоёр оймс, нэг бээлий зарлаа, бэлнээр', check: r => r.action === 'sale_multi' && r.items.length === 2 && r.items[0].qty === 2 && r.items[1].qty === 1 && r.payment === 'бэлэн' },
+      { s: 'Унаанд арван таван мянга өглөө', check: r => r.action === 'expense' && r.amount === 15000 },
+      { s: 'Кассанд ерэн хоёр мянга байна', check: r => r.action === 'cash_count' && r.amount === 92000 },
+      { s: 'Аяга хэд үлдсэн бэ?', check: r => r.action === 'check_stock' && r.product === 'Аяга' },
+      { s: 'Халуун сав дөрөв захиал', check: r => r.action === 'order' && r.product === 'Халуун сав' && r.qty === 4 }
+    ];
+
+    const tbody = document.getElementById('results');
+    tests.forEach(t => {
+      const res = parseUtterance(t.s, products);
+      const ok = t.check(res);
+      tbody.innerHTML += `<tr>
+        <td>${t.s}</td>
+        <td>${ok ? 'Зөв' : 'Зөрүүтэй'}</td>
+        <td><code>${JSON.stringify(res)}</code></td>
+        <td class="${ok ? 'pass' : 'fail'}">${ok ? 'ТЭНЦСЭН' : 'УНАСАН'}</td>
+      </tr>`;
+    });
+  </script>
+</body>
+</html>
